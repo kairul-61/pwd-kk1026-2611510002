@@ -7,3 +7,4 @@ pada pertemuan-04, yang saya lakukan adalah:
 3. Membuat tabel dengan nama tbl_kontak_2611510002
 4. Mengisi record untuk tabel tbl_kontak_2611510002 baik menggunakan UI maupun SQL insert into
 5. Membuat koneksi.php
+6. Menambahkan require_once pada index.php. Mengganti "ingatan sementara" (Session) dengan "ingatan permanen" (Database MySQL), lalu menampilkan isinya ke layar.

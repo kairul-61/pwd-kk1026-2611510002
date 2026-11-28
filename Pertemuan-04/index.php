@@ -3,7 +3,7 @@
 session_start();
 
 require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
-
+require_once("koneksi.php");
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$nama = trim((string) ($_POST["nama"] ?? ""));
@@ -261,50 +261,55 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
-			<?php if (isset($_SESSION["form_data"])): ?>
-				<?php
-				// Larik asosiatif untuk menghubungkan nama field dengan label.
-				/*
-				kunci larik tidak harus berupa angka. 
-				Kunci dapat berupa teks yang memiliki makna tertentu.
-				*/
-				$labelMap = [
-					"nama"        => "Nama Lengkap",
-					"email"       => "Email",
-					"semester"    => "Semester",
-					"tanggal"     => "Tanggal Kunjungan",
-					"jenis_pesan" => "Jenis Pesan",
-					"prodi"       => "Program Studi",
-				];
-				?>
-				<article id="hasilKontak" class="submission-result" aria-live="polite">
-					<h3>Data Formulir yang Dikirim</h3>
+			<?php
+			// P11: Operasi READ — membaca seluruh data pada satu tabel.
+			$queryRead = "SELECT id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan
+              FROM tbl_kontak_2611510002
+              ORDER BY id";
+			$hasilRead = mysqli_query($koneksi, $queryRead);
+			?>
 
-					<?php foreach ($labelMap as $key => $label): ?>
-						<p><strong><?= bersihkan($label); ?>:</strong> <?= bersihkan($_SESSION["form_data"][$key]); ?></p>
-					<?php endforeach; ?>
+			<?php if (!$hasilRead): ?>
+				<!-- Penanganan jika kueri SELECT gagal -->
+				<p class="form-feedback-error">Kueri SELECT gagal: <?= bersihkan(mysqli_error($koneksi)); ?></p>
 
-					<?php
-					/*
-						$key untuk mendapatkan kunci larik.
-						$label untuk mendapatkan nilai larik.
-						$key untuk mengakses data formulir pada $_SESSION["form_data"].
-					*/
-					?>
+			<?php elseif (mysqli_num_rows($hasilRead) === 0): ?>
+				<!-- Penanganan jika tabel kosong (data tidak tersedia) -->
+				<p>Belum ada data kontak yang tersimpan.</p>
 
-					<p><strong>Topik yang Diminati:</strong></p>
-					<?php if (count($_SESSION["form_data"]["minat"]) > 0): ?>
-						<ul>
-							<?php foreach ($_SESSION["form_data"]["minat"] as $topik): ?>
-								<li><?= bersihkan($topik); ?></li>
-							<?php endforeach; ?>
-						</ul>
-					<?php else: ?>
-						<p>Belum ada topik yang dipilih.</p>
-					<?php endif; ?>
+			<?php else: ?>
+				<!-- Penyajian data dengan format yang sama seperti tampilan session -->
+				<?php while ($baris = mysqli_fetch_assoc($hasilRead)): ?>
+					<article class="submission-result" aria-live="polite">
+						<h3>Data Formulir yang Dikirim</h3>
 
-					<p><strong>Pesan:</strong> <?= nl2br(bersihkan($_SESSION["form_data"]["pesan"])); ?></p>
-				</article>
+						<p><strong>Nama Lengkap:</strong> <?= bersihkan($baris["nama"]); ?></p>
+						<p><strong>Email:</strong> <?= bersihkan($baris["email"]); ?></p>
+						<p><strong>Semester:</strong> <?= bersihkan($baris["semester"]); ?></p>
+						<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($baris["tanggal"]); ?></p>
+						<p><strong>Jenis Pesan:</strong> <?= bersihkan($baris["jenis_pesan"]); ?></p>
+						<p><strong>Program Studi:</strong> <?= bersihkan($baris["prodi"]); ?></p>
+
+						<p><strong>Topik yang Diminati:</strong></p>
+						<?php
+						// Kolom minat di database disimpan sebagai string "HTML, CSS"
+						// Pecah menjadi array untuk ditampilkan sebagai list
+						$minatArray = explode(", ", $baris["minat"]);
+						?>
+						<?php if (count($minatArray) > 0 && $minatArray[0] !== ""): ?>
+							<ul>
+								<?php foreach ($minatArray as $topik): ?>
+									<li><?= bersihkan($topik); ?></li>
+								<?php endforeach; ?>
+							</ul>
+						<?php else: ?>
+							<p>Belum ada topik yang dipilih.</p>
+						<?php endif; ?>
+
+						<p><strong>Pesan:</strong> <?= nl2br(bersihkan($baris["pesan"])); ?></p>
+					</article>
+				<?php endwhile; ?>
+				<?php mysqli_free_result($hasilRead); ?>
 			<?php endif; ?>
 		</section>
 	</main>
