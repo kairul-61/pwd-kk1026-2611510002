@@ -13,3 +13,4 @@ pada pertemuan ke-2, saya :
 9. menambahkan CSS Grid untuk tata letak utama. membuat tata letak satu kolom. membuat tata letak dua kolom. mengatur jarak antar elemen dengan gap. menempatkan contact pada lebar penuh dengan grid-column.
 10. menerapkan Breakpoint dan Media Query dengan Pendekatan Mobile-First. menyesuaikan navigasi dan contact pada viewport lebih lebar.
 11. membuat file baru bernama script.js. menghubungkan JavaScript dengan HTML. menguji apakah JS terhubung dengan HTML menggunakan pesan sementara rupanya sudah terhubung karena pesan sementaranya muncul di jendela console.
+12. menambahkan id navToggle, id navMenu, id contactForm dan memilih elemen HTML menggunakan getElementById(). melakukan pemeriksaan melalui Console Browser DevTools, hasilnya ketiga elemen berhasil ditemukan dan tidak menghasilkan null.
