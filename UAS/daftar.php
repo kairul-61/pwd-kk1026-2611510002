@@ -172,7 +172,10 @@ if (!$result) {
                 <td>
                   <a href="detail.php?id=<?= $row['id'] ?>" class="btn btn-detail">Detail</a>
                   <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-edit">Edit</a>
-                  <a href="hapus.php?id=<?= $row['id'] ?>" class="btn btn-hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                  <form method="post" action="hapus.php" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data peserta ini?');">
+                    <input type="hidden" name="id" value="<?= $row['id'] ?>">
+                    <button type="submit" class="btn btn-hapus">Hapus</button>
+                  </form>
                 </td>
               </tr>
             <?php endwhile; ?>
