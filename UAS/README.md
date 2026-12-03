@@ -9,3 +9,4 @@ pada UAS, saya melakukan:
 5. Membuat file `koneksi.php` untuk menghubungkan PHP ke MySQL.
 6. Memodifikasi `index.php` untuk menyimpan data form seminar ke database menggunakan `mysqli_prepare` (Prepared Statement).
 7. Menambahkan flash message (sukses/gagal) berbasis session.
+8. Membuat file edit.php dan proses_update.php.
