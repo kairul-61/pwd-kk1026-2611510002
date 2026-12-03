@@ -12,4 +12,4 @@ pada pertemuan ke-2, saya :
 8. menambahkan CSS Flexbox untuk navigasi. menjadikan nav ul sebagai flex container. menambahkan arah susunan dengan flex-direction. menambahkan perataan dengan justify-content dan align-items. menerapkan flexbox pada navigasi.
 9. menambahkan CSS Grid untuk tata letak utama. membuat tata letak satu kolom. membuat tata letak dua kolom. mengatur jarak antar elemen dengan gap. menempatkan contact pada lebar penuh dengan grid-column.
 10. menerapkan Breakpoint dan Media Query dengan Pendekatan Mobile-First. menyesuaikan navigasi dan contact pada viewport lebih lebar.
-11. membuat file baru bernama script.js. menghubungkan JavaScript dengan HTML.
+11. membuat file baru bernama script.js. menghubungkan JavaScript dengan HTML. menguji apakah JS terhubung dengan HTML menggunakan pesan sementara rupanya sudah terhubung karena pesan sementaranya muncul di jendela console.
