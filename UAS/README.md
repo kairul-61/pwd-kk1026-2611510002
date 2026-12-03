@@ -21,3 +21,5 @@ pada UAS, saya melakukan:
 - **Pengamanan Output:** Menggunakan `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` di semua file view untuk mencegah serangan XSS.
 - **Pola PRG:** Menerapkan `header("Location: ...")` setelah setiap proses POST untuk mencegah double-submit.
 - **Flash Message:** Menggunakan `$_SESSION` untuk menampilkan notifikasi sukses/gagal sekali saja setelah redirect.
+
+15. Melakukan pengujian fungsional, hasilnya semua tombol berfungsi dan sesuai dengan permintaan soal.
